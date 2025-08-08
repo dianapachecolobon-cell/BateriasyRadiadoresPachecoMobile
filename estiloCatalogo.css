@@ -1,0 +1,108 @@
+/* RESET + base */
+* { box-sizing: border-box; }
+img { max-width: 100%; height: auto; display: block; }
+body { margin: 0; font-family: sans-serif; background: #f4f4f4; }
+
+/* NAV */
+.top-nav {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.1);
+  position:sticky; top:0; z-index:1000;
+}
+.logo { display:flex; align-items:center; gap:10px; }
+.menu { display:flex; gap:16px; align-items:center; }
+.menu a { text-decoration:none; color:#333; font-weight:700; font-style:italic; padding:10px 14px; border-radius:8px; transition:.2s; }
+.menu a:hover, .menu a.active { background:#ffc107; color:#000; }
+
+/* Hamburguesa (móvil) */
+.hamburger { display:none; font-size:26px; background:none; border:0; cursor:pointer; line-height:1; }
+
+/* Buscador */
+.battery-search {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:#dcdcdc; color:#333; font-weight:700; font-size:16px;
+}
+.battery-search > div { padding:14px; text-align:center; }
+.battery-search .rojo { background:#d6201f; color:#fff; }
+.battery-search .gris { background:#e9e9e9; }
+
+/* Títulos secciones */
+.seccion-nosotros { display:flex; align-items:center; justify-content:center; background:#7a7a7a; padding:36px 10px; }
+.bloque-negro { background:#111; color:#fff; display:flex; align-items:center; padding:12px 24px; clip-path:polygon(0 0,100% 0,90% 100%,0% 100%); }
+.barra-roja { width:10px; height:30px; background:#fffb00; margin-right:10px; display:inline-block; }
+.titulo-nosotros { font-size:28px; margin:0; letter-spacing:1px; }
+.lineas-dorado { display:flex; gap:10px; margin-left:10px; }
+.lineas-dorado span { width:50px; height:100px; background:linear-gradient(to bottom,#1eff00,#008607); transform:skewX(-20deg); opacity:.9; }
+
+/* Catálogo */
+.catalogo { padding:20px; }
+.contenedor-productos {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.producto {
+  background:#fff; border:1px solid #ddd; border-radius:10px; padding:16px; text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.08);
+}
+.producto img { width:100%; max-height:150px; object-fit:contain; }
+.btn {
+  display:inline-block; margin-top:12px; padding:10px 16px;
+  background:#f9b200; color:#000; border-radius:6px; text-decoration:none; font-weight:700;
+}
+.btn:hover { background:#dca300; }
+
+/* Footer (tus estilos originales, resumidos) */
+.footer-mundo { background:#0e0e0e; color:#fff; padding:60px 20px; }
+.footer-container { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; max-width:1200px; margin:auto; }
+.footer-col h4 { font-size:14px; margin-bottom:10px; }
+.logo-footer { max-width:200px; margin-bottom:15px; }
+.descripcion { font-size:14px; color:#ccc; }
+.footer-link { color:#fff; font-weight:700; text-decoration:none; }
+.footer-legal { background:#fff; color:#333; text-align:center; padding:18px; font-size:13px; }
+.footer-legal .marca { color:#d6201f; font-weight:800; }
+
+/* WhatsApp */
+.whatsapp-float { position:fixed; bottom:20px; right:20px; z-index:999; width:60px; height:60px; background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 8px rgba(0,0,0,.3); }
+.whatsapp-float img { width:60px; height:60px; }
+
+/* ====== RESPONSIVE ====== */
+
+/* 1200px abajo: 3 columnas */
+@media (max-width: 1200px) {
+  .contenedor-productos { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 992px abajo: 2 columnas y footer 2 col */
+@media (max-width: 992px) {
+  .contenedor-productos { grid-template-columns: repeat(2, 1fr); }
+  .footer-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 768px abajo: menú móvil, buscador apilado, 1 columna */
+@media (max-width: 768px) {
+  .hamburger { display:block; }
+
+  .menu {
+    position:absolute; top:64px; left:0; right:0;
+    background:#fff; border-top:1px solid #eee; display:none; flex-direction:column; padding:10px;
+  }
+  .menu.open { display:flex; }
+  .menu a { padding:12px; border-radius:6px; }
+
+  .battery-search { grid-template-columns: 1fr; font-size:15px; }
+  .battery-search > div { padding:12px; }
+
+  .seccion-nosotros { padding:24px 10px; }
+  .titulo-nosotros { font-size:24px; }
+  .lineas-dorado span { width:36px; height:72px; }
+
+  .contenedor-productos { grid-template-columns: 1fr; }
+}
+
+/* 480px abajo: ajustes finos */
+@media (max-width: 480px) {
+  .btn { width:100%; }
+  .whatsapp-float { width:54px; height:54px; bottom:16px; right:16px; }
+  .whatsapp-float img { width:54px; height:54px; }
+}
